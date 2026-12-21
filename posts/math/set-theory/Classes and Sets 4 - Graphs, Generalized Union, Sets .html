@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Definitions and proofs of graphs, indexed families of classes, and sets.">
+
+<title>Classes and Sets 4 - Graphs, Generalized Union and Intersection, and Sets – Yang’s study diary</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-2aa33e8751edae3f9b77d048c1294c38.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "일치 없음",
+    "search-matching-documents-text": "일치된 문서",
+    "search-copy-link-title": "검색 링크 복사",
+    "search-hide-matches-text": "추가 검색 결과 숨기기",
+    "search-more-match-text": "추가 검색결과",
+    "search-more-matches-text": "추가 검색결과",
+    "search-clear-button-title": "제거",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "취소",
+    "search-submit-button-title": "검색",
+    "search-label": "검색"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Yang’s study diary</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="검색"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="탐색 전환" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../../../index.html" aria-current="page"> 
+<span class="menu-text">Posts</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="사이드바 전환" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">Classes and Sets 4 - Graphs, Generalized Union and Intersection, and Sets</li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="사이드바 전환" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">All Posts</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Math</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="토글 섹션">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../set-theory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Set Theory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../real-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Real Analysis</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Research</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="토글 섹션">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../research.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Research</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../healthcare-review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Healthcare Paper Review</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../finance-review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Finance Paper Review</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../reinforcement-review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reinforcement Learning</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">목차</h2>
+   
+  <ul>
+  <li><a href="#graphs" id="toc-graphs" class="nav-link active" data-scroll-target="#graphs">1. Graphs</a>
+  <ul class="collapse">
+  <li><a href="#definition-inverse-of-a-graph" id="toc-definition-inverse-of-a-graph" class="nav-link" data-scroll-target="#definition-inverse-of-a-graph">1.33 Definition — Inverse of a Graph</a></li>
+  <li><a href="#definition-composition-of-graphs" id="toc-definition-composition-of-graphs" class="nav-link" data-scroll-target="#definition-composition-of-graphs">1.34 Definition — Composition of Graphs</a></li>
+  <li><a href="#theorem" id="toc-theorem" class="nav-link" data-scroll-target="#theorem">1.35 Theorem</a></li>
+  <li><a href="#definition-domain-and-range" id="toc-definition-domain-and-range" class="nav-link" data-scroll-target="#definition-domain-and-range">1.36 Definition — Domain and Range</a></li>
+  <li><a href="#theorem-1" id="toc-theorem-1" class="nav-link" data-scroll-target="#theorem-1">1.37 Theorem</a></li>
+  <li><a href="#corollary" id="toc-corollary" class="nav-link" data-scroll-target="#corollary">1.38 Corollary</a></li>
+  </ul></li>
+  <li><a href="#generalized-union-and-intersection" id="toc-generalized-union-and-intersection" class="nav-link" data-scroll-target="#generalized-union-and-intersection">2. Generalized Union and Intersection</a>
+  <ul class="collapse">
+  <li><a href="#definition-generalized-union-and-intersection" id="toc-definition-generalized-union-and-intersection" class="nav-link" data-scroll-target="#definition-generalized-union-and-intersection">1.39 Definition — Generalized Union and Intersection</a></li>
+  <li><a href="#theorem-2" id="toc-theorem-2" class="nav-link" data-scroll-target="#theorem-2">1.40 Theorem</a></li>
+  <li><a href="#theorem-generalized-de-morgans-laws" id="toc-theorem-generalized-de-morgans-laws" class="nav-link" data-scroll-target="#theorem-generalized-de-morgans-laws">1.41 Theorem — Generalized De Morgan’s Laws</a></li>
+  <li><a href="#theorem-generalized-distributive-laws" id="toc-theorem-generalized-distributive-laws" class="nav-link" data-scroll-target="#theorem-generalized-distributive-laws">1.42 Theorem — Generalized Distributive Laws</a></li>
+  <li><a href="#theorem-3" id="toc-theorem-3" class="nav-link" data-scroll-target="#theorem-3">1.43 Theorem</a></li>
+  <li><a href="#definition-union-of-a-class-of-classes" id="toc-definition-union-of-a-class-of-classes" class="nav-link" data-scroll-target="#definition-union-of-a-class-of-classes">1.44 Definition — Union of a Class of Classes</a></li>
+  <li><a href="#definition-intersection-of-a-class-of-classes" id="toc-definition-intersection-of-a-class-of-classes" class="nav-link" data-scroll-target="#definition-intersection-of-a-class-of-classes">1.45 Definition — Intersection of a Class of Classes</a></li>
+  <li><a href="#remark" id="toc-remark" class="nav-link" data-scroll-target="#remark">1.47 Remark</a></li>
+  </ul></li>
+  <li><a href="#sets" id="toc-sets" class="nav-link" data-scroll-target="#sets">3. Sets</a>
+  <ul class="collapse">
+  <li><a href="#definition-sets-and-proper-classes" id="toc-definition-sets-and-proper-classes" class="nav-link" data-scroll-target="#definition-sets-and-proper-classes">1.48 Definition — Sets and Proper Classes</a></li>
+  <li><a href="#definition-power-set" id="toc-definition-power-set" class="nav-link" data-scroll-target="#definition-power-set">1.49 Definition — Power Set</a></li>
+  <li><a href="#theorem-4" id="toc-theorem-4" class="nav-link" data-scroll-target="#theorem-4">1.51 Theorem</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Classes and Sets 4 - Graphs, Generalized Union and Intersection, and Sets</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">Math</div>
+    <div class="quarto-category">Set Theory</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Definitions and proofs of graphs, indexed families of classes, and sets.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This post will cover graphs, generalized union and intersection, and sets.</p>
+<p>First, we will cover graphs.</p>
+<section id="graphs" class="level1">
+<h1>1. Graphs</h1>
+<p>A class of ordered pairs is called a <em>graph</em>. Let’s first think of a function from <span class="math inline">\(A\)</span> to <span class="math inline">\(B\)</span> as a graph <span class="math inline">\(G\)</span>:</p>
+<p><span class="math display">\[
+G\subseteq A\times B.
+\]</span></p>
+<p>A function can be represented by a graph, although not every graph is a function.</p>
+<p>Then, the following properties hold.</p>
+<section id="definition-inverse-of-a-graph" class="level2">
+<h2 class="anchored" data-anchor-id="definition-inverse-of-a-graph">1.33 Definition — Inverse of a Graph</h2>
+<p>If <span class="math inline">\(G\)</span> is a graph, then <span class="math inline">\(G^{-1}\)</span> is the graph defined by</p>
+<p><span class="math display">\[
+G^{-1}=\{(x,y):(y,x)\in G\}.
+\]</span></p>
+<p>The inverse graph reverses the components of each ordered pair.</p>
+</section>
+<section id="definition-composition-of-graphs" class="level2">
+<h2 class="anchored" data-anchor-id="definition-composition-of-graphs">1.34 Definition — Composition of Graphs</h2>
+<p>If <span class="math inline">\(G\)</span> and <span class="math inline">\(H\)</span> are graphs, then <span class="math inline">\(G\circ H\)</span> is the graph defined as follows:</p>
+<p><span class="math display">\[
+G\circ H
+=\{(x,y):\exists z\,[(x,z)\in H\land(z,y)\in G]\}.
+\]</span></p>
+<p>The following are a few basic properties of graphs.</p>
+</section>
+<section id="theorem" class="level2">
+<h2 class="anchored" data-anchor-id="theorem">1.35 Theorem</h2>
+<p>If <span class="math inline">\(G\)</span>, <span class="math inline">\(H\)</span>, and <span class="math inline">\(J\)</span> are graphs, then</p>
+<ul>
+<li><ol type="i">
+<li><span class="math inline">\((G\circ H)\circ J=G\circ(H\circ J)\)</span>.</li>
+</ol></li>
+<li><ol start="2" type="i">
+<li><span class="math inline">\((G^{-1})^{-1}=G\)</span>.</li>
+</ol></li>
+<li><ol start="3" type="i">
+<li><span class="math inline">\((G\circ H)^{-1}=H^{-1}\circ G^{-1}\)</span>.</li>
+</ol></li>
+</ul>
+<p><strong>Proof (i).</strong></p>
+<p><span class="math display">\[
+\begin{aligned}
+(x,y)\in(G\circ H)\circ J
+&amp;\iff \exists z\,[(x,z)\in J\land(z,y)\in G\circ H]
+&amp;&amp;\text{by 1.34 (composition)}\\
+&amp;\iff \exists z\,\exists w\,[(x,z)\in J\land(z,w)\in H\\
+&amp;\qquad\qquad\qquad\land(w,y)\in G]
+&amp;&amp;\text{by 1.34 (composition)}\\
+&amp;\iff \exists w\,[(x,w)\in H\circ J\land(w,y)\in G]
+&amp;&amp;\text{by 1.34 (composition)}\\
+&amp;\iff (x,y)\in G\circ(H\circ J)
+&amp;&amp;\text{by 1.34 (composition)}.
+\end{aligned}
+\]</span></p>
+<p>Therefore, <span class="math inline">\((G\circ H)\circ J=G\circ(H\circ J)\)</span> by Axiom A1 (equal classes have the same elements).</p>
+<p><strong>Proof (ii).</strong></p>
+<p><span class="math display">\[
+\begin{aligned}
+(x,y)\in(G^{-1})^{-1}
+&amp;\iff (y,x)\in G^{-1} &amp;&amp;\text{by 1.33 (inverse)}\\
+&amp;\iff (x,y)\in G &amp;&amp;\text{by 1.33 (inverse)}.
+\end{aligned}
+\]</span></p>
+<p>Therefore, <span class="math inline">\((G^{-1})^{-1}=G\)</span> by Axiom A1.</p>
+<p><strong>Proof (iii).</strong></p>
+<p><span class="math display">\[
+\begin{aligned}
+(x,y)\in(G\circ H)^{-1}
+&amp;\iff (y,x)\in G\circ H &amp;&amp;\text{by 1.33 (inverse)}\\
+&amp;\iff \exists z\,[(y,z)\in H\land(z,x)\in G]
+&amp;&amp;\text{by 1.34 (composition)}\\
+&amp;\iff \exists z\,[(x,z)\in G^{-1}\land(z,y)\in H^{-1}]
+&amp;&amp;\text{by 1.33 (inverse)}\\
+&amp;\iff (x,y)\in H^{-1}\circ G^{-1}
+&amp;&amp;\text{by 1.34 (composition)}.
+\end{aligned}
+\]</span></p>
+<p>Therefore, <span class="math inline">\((G\circ H)^{-1}=H^{-1}\circ G^{-1}\)</span> by Axiom A1.</p>
+<p>Next, we have the domain and range of a graph. For a function, we usually think of the domain as its inputs and the range as its outputs. For a graph, the domain is the class of all first components of its ordered pairs, and the range is the class of all second components.</p>
+</section>
+<section id="definition-domain-and-range" class="level2">
+<h2 class="anchored" data-anchor-id="definition-domain-and-range">1.36 Definition — Domain and Range</h2>
+<p>Let <span class="math inline">\(G\)</span> be a graph. Its domain is</p>
+<p><span class="math display">\[
+\operatorname{dom}G=\{x:\exists y\,[(x,y)\in G]\},
+\]</span></p>
+<p>and its range is</p>
+<p><span class="math display">\[
+\operatorname{ran}G=\{y:\exists x\,[(x,y)\in G]\}.
+\]</span></p>
+</section>
+<section id="theorem-1" class="level2">
+<h2 class="anchored" data-anchor-id="theorem-1">1.37 Theorem</h2>
+<p>If <span class="math inline">\(G\)</span> and <span class="math inline">\(H\)</span> are graphs, then</p>
+<ul>
+<li><ol type="i">
+<li><span class="math inline">\(\operatorname{dom}G=\operatorname{ran}G^{-1}\)</span>.</li>
+</ol></li>
+<li><ol start="2" type="i">
+<li><span class="math inline">\(\operatorname{ran}G=\operatorname{dom}G^{-1}\)</span>.</li>
+</ol></li>
+<li><ol start="3" type="i">
+<li><span class="math inline">\(\operatorname{dom}(G\circ H)\subseteq\operatorname{dom}H\)</span>.</li>
+</ol></li>
+<li><ol start="4" type="i">
+<li><span class="math inline">\(\operatorname{ran}(G\circ H)\subseteq\operatorname{ran}G\)</span>.</li>
+</ol></li>
+</ul>
+<p><strong>Proof (i).</strong></p>
+<p><span class="math display">\[
+\begin{aligned}
+x\in\operatorname{dom}G
+&amp;\iff \exists y\,[(x,y)\in G] &amp;&amp;\text{by 1.36 (domain)}\\
+&amp;\iff \exists y\,[(y,x)\in G^{-1}] &amp;&amp;\text{by 1.33 (inverse)}\\
+&amp;\iff x\in\operatorname{ran}G^{-1} &amp;&amp;\text{by 1.36 (range)}.
+\end{aligned}
+\]</span></p>
+<p>Therefore, <span class="math inline">\(\operatorname{dom}G=\operatorname{ran}G^{-1}\)</span> by Axiom A1.</p>
+<p><strong>Proof (ii).</strong></p>
+<p><span class="math display">\[
+\begin{aligned}
+x\in\operatorname{ran}G
+&amp;\iff \exists y\,[(y,x)\in G] &amp;&amp;\text{by 1.36 (range)}\\
+&amp;\iff \exists y\,[(x,y)\in G^{-1}] &amp;&amp;\text{by 1.33 (inverse)}\\
+&amp;\iff x\in\operatorname{dom}G^{-1} &amp;&amp;\text{by 1.36 (domain)}.
+\end{aligned}
+\]</span></p>
+<p>Therefore, <span class="math inline">\(\operatorname{ran}G=\operatorname{dom}G^{-1}\)</span> by Axiom A1.</p>
+<p><strong>Proof (iii).</strong></p>
+<p><span class="math display">\[
+\begin{aligned}
+x\in\operatorname{dom}(G\circ H)
+&amp;\Rightarrow \exists y\,[(x,y)\in G\circ H]
+&amp;&amp;\text{by 1.36 (domain)}\\
+&amp;\Rightarrow \exists z\,\exists y\,[(x,z)\in H\land(z,y)\in G]
+&amp;&amp;\text{by 1.34 (composition)}\\
+&amp;\Rightarrow \exists z\,[(x,z)\in H]
+&amp;&amp;\text{by conjunction elimination}\\
+&amp;\Rightarrow x\in\operatorname{dom}H
+&amp;&amp;\text{by 1.36 (domain)}.
+\end{aligned}
+\]</span></p>
+<p>Therefore, <span class="math inline">\(\operatorname{dom}(G\circ H)\subseteq\operatorname{dom}H\)</span> by Definition 1.10 (subclass).</p>
+<p><strong>Proof (iv).</strong></p>
+<p><span class="math display">\[
+\begin{aligned}
+y\in\operatorname{ran}(G\circ H)
+&amp;\Rightarrow \exists x\,[(x,y)\in G\circ H]
+&amp;&amp;\text{by 1.36 (range)}\\
+&amp;\Rightarrow \exists x\,\exists z\,[(x,z)\in H\land(z,y)\in G]
+&amp;&amp;\text{by 1.34 (composition)}\\
+&amp;\Rightarrow \exists z\,[(z,y)\in G]
+&amp;&amp;\text{by conjunction elimination}\\
+&amp;\Rightarrow y\in\operatorname{ran}G
+&amp;&amp;\text{by 1.36 (range)}.
+\end{aligned}
+\]</span></p>
+<p>Therefore, <span class="math inline">\(\operatorname{ran}(G\circ H)\subseteq\operatorname{ran}G\)</span> by 1.10.</p>
+</section>
+<section id="corollary" class="level2">
+<h2 class="anchored" data-anchor-id="corollary">1.38 Corollary</h2>
+<p>Let <span class="math inline">\(G\)</span> and <span class="math inline">\(H\)</span> be graphs. If <span class="math inline">\(\operatorname{ran}H\subseteq\operatorname{dom}G\)</span>, then</p>
+<p><span class="math display">\[
+\operatorname{dom}(G\circ H)=\operatorname{dom}H.
+\]</span></p>
+<p><strong>Proof.</strong> By 1.37(iii), <span class="math inline">\(\operatorname{dom}(G\circ H)\subseteq\operatorname{dom}H\)</span>.</p>
+<p>Conversely, suppose <span class="math inline">\(x\in\operatorname{dom}H\)</span>. By 1.36 (domain), there is some <span class="math inline">\(z\)</span> with <span class="math inline">\((x,z)\in H\)</span>. Then <span class="math inline">\(z\in\operatorname{ran}H\)</span> by 1.36 (range). Since <span class="math inline">\(\operatorname{ran}H\subseteq\operatorname{dom}G\)</span>, there is some <span class="math inline">\(y\)</span> such that <span class="math inline">\((z,y)\in G\)</span> by 1.36 (domain). Hence <span class="math inline">\((x,y)\in G\circ H\)</span> by 1.34 (composition), so <span class="math inline">\(x\in\operatorname{dom}(G\circ H)\)</span> by 1.36.</p>
+<p>Thus, <span class="math inline">\(\operatorname{dom}H\subseteq\operatorname{dom}(G\circ H)\)</span>, and the two domains are equal by 1.11(iv) (mutual inclusion implies equality).</p>
+</section>
+</section>
+<section id="generalized-union-and-intersection" class="level1">
+<h1>2. Generalized Union and Intersection</h1>
+<p>Next, we have generalized union and intersection.</p>
+<p>Before moving forward, we need to define an <em>index class</em>. An index class <span class="math inline">\(I\)</span> is a class whose elements are used as indices. The corresponding classes <span class="math inline">\(A_i\)</span> form an <em>indexed family of classes</em>, written as</p>
+<p><span class="math display">\[
+\{A_i\}_{i\in I}.
+\]</span></p>
+<p>The indices do not have to be numbers. Formally, an indexed family can be represented by a graph <span class="math inline">\(G\)</span> with domain <span class="math inline">\(I\)</span>, where</p>
+<p><span class="math display">\[
+A_i=\{x:(i,x)\in G\},\qquad i\in I.
+\]</span></p>
+<section id="definition-generalized-union-and-intersection" class="level2">
+<h2 class="anchored" data-anchor-id="definition-generalized-union-and-intersection">1.39 Definition — Generalized Union and Intersection</h2>
+<p>Let <span class="math inline">\(\{A_i\}_{i\in I}\)</span> be an indexed family of classes. The union of the classes <span class="math inline">\(A_i\)</span> consists of all elements that belong to at least one class in the family. In symbols,</p>
+<p><span class="math display">\[
+\bigcup_{i\in I}A_i
+=\{x:\exists j\in I,\ x\in A_j\}.
+\]</span></p>
+<p>The intersection of the classes <span class="math inline">\(A_i\)</span> consists of all elements that belong to every class in the family. In symbols,</p>
+<p><span class="math display">\[
+\bigcap_{i\in I}A_i
+=\{x:\forall i\in I,\ x\in A_i\}.
+\]</span></p>
+<p>The following are some basic properties of indexed families of classes.</p>
+</section>
+<section id="theorem-2" class="level2">
+<h2 class="anchored" data-anchor-id="theorem-2">1.40 Theorem</h2>
+<p>Let <span class="math inline">\(\{A_i\}_{i\in I}\)</span> be an indexed family of classes.</p>
+<ul>
+<li><ol type="i">
+<li>If <span class="math inline">\(A_i\subseteq B\)</span> for every <span class="math inline">\(i\in I\)</span>, then <span class="math inline">\(\displaystyle\bigcup_{i\in I}A_i\subseteq B\)</span>.</li>
+</ol></li>
+<li><ol start="2" type="i">
+<li>If <span class="math inline">\(B\subseteq A_i\)</span> for every <span class="math inline">\(i\in I\)</span>, then <span class="math inline">\(\displaystyle B\subseteq\bigcap_{i\in I}A_i\)</span>.</li>
+</ol></li>
+</ul>
+<p><strong>Proof (i).</strong> Suppose <span class="math inline">\(A_i\subseteq B\)</span> for every <span class="math inline">\(i\in I\)</span>.</p>
+<p><span class="math display">\[
+\begin{aligned}
+x\in\bigcup_{i\in I}A_i
+&amp;\Rightarrow \exists j\in I\,[x\in A_j]
+&amp;&amp;\text{by 1.39 (generalized union)}\\
+&amp;\Rightarrow x\in B
+&amp;&amp;\text{since }A_j\subseteq B.
+\end{aligned}
+\]</span></p>
+<p>Thus, <span class="math inline">\(\bigcup_{i\in I}A_i\subseteq B\)</span> by 1.10 (subclass).</p>
+<p><strong>Proof (ii).</strong> Suppose <span class="math inline">\(B\subseteq A_i\)</span> for every <span class="math inline">\(i\in I\)</span>.</p>
+<p><span class="math display">\[
+\begin{aligned}
+x\in B
+&amp;\Rightarrow x\in A_i\ \text{for every }i\in I
+&amp;&amp;\text{by the assumption}\\
+&amp;\Rightarrow x\in\bigcap_{i\in I}A_i
+&amp;&amp;\text{by 1.39 (generalized intersection)}.
+\end{aligned}
+\]</span></p>
+<p>Thus, <span class="math inline">\(B\subseteq\bigcap_{i\in I}A_i\)</span> by 1.10.</p>
+</section>
+<section id="theorem-generalized-de-morgans-laws" class="level2">
+<h2 class="anchored" data-anchor-id="theorem-generalized-de-morgans-laws">1.41 Theorem — Generalized De Morgan’s Laws</h2>
+<p>Let <span class="math inline">\(\{A_i\}_{i\in I}\)</span> be an indexed family of classes. Then</p>
+<ul>
+<li><ol type="i">
+<li><span class="math inline">\(\displaystyle\left(\bigcup_{i\in I}A_i\right)'=\bigcap_{i\in I}A_i'\)</span>.</li>
+</ol></li>
+<li><ol start="2" type="i">
+<li><span class="math inline">\(\displaystyle\left(\bigcap_{i\in I}A_i\right)'=\bigcup_{i\in I}A_i'\)</span>.</li>
+</ol></li>
+</ul>
+<p><strong>Proof (i).</strong></p>
+<p><span class="math display">\[
+\begin{aligned}
+x\in\left(\bigcup_{i\in I}A_i\right)'
+&amp;\iff x\notin\bigcup_{i\in I}A_i
+&amp;&amp;\text{by 1.19 (complement)}\\
+&amp;\iff \neg\exists i\in I\,[x\in A_i]
+&amp;&amp;\text{by 1.39 (generalized union)}\\
+&amp;\iff \forall i\in I\,[x\notin A_i]
+&amp;&amp;\text{by negation of an existential statement}\\
+&amp;\iff \forall i\in I\,[x\in A_i']
+&amp;&amp;\text{by 1.19 (complement)}\\
+&amp;\iff x\in\bigcap_{i\in I}A_i'
+&amp;&amp;\text{by 1.39 (generalized intersection)}.
+\end{aligned}
+\]</span></p>
+<p>Therefore, <span class="math inline">\(\left(\bigcup_{i\in I}A_i\right)'=\bigcap_{i\in I}A_i'\)</span> by Axiom A1.</p>
+<p><strong>Proof (ii).</strong></p>
+<p><span class="math display">\[
+\begin{aligned}
+x\in\left(\bigcap_{i\in I}A_i\right)'
+&amp;\iff x\notin\bigcap_{i\in I}A_i
+&amp;&amp;\text{by 1.19 (complement)}\\
+&amp;\iff \neg\forall i\in I\,[x\in A_i]
+&amp;&amp;\text{by 1.39 (generalized intersection)}\\
+&amp;\iff \exists i\in I\,[x\notin A_i]
+&amp;&amp;\text{by negation of a universal statement}\\
+&amp;\iff \exists i\in I\,[x\in A_i']
+&amp;&amp;\text{by 1.19 (complement)}\\
+&amp;\iff x\in\bigcup_{i\in I}A_i'
+&amp;&amp;\text{by 1.39 (generalized union)}.
+\end{aligned}
+\]</span></p>
+<p>Therefore, <span class="math inline">\(\left(\bigcap_{i\in I}A_i\right)'=\bigcup_{i\in I}A_i'\)</span> by Axiom A1.</p>
+</section>
+<section id="theorem-generalized-distributive-laws" class="level2">
+<h2 class="anchored" data-anchor-id="theorem-generalized-distributive-laws">1.42 Theorem — Generalized Distributive Laws</h2>
+<p>Let <span class="math inline">\(\{A_i\}_{i\in I}\)</span> and <span class="math inline">\(\{B_j\}_{j\in J}\)</span> be indexed families of classes. Then</p>
+<ul>
+<li><ol type="i">
+<li><span class="math inline">\(\displaystyle\left(\bigcup_{i\in I}A_i\right)\cap\left(\bigcup_{j\in J}B_j\right)=\bigcup_{(i,j)\in I\times J}(A_i\cap B_j)\)</span>.</li>
+</ol></li>
+<li><ol start="2" type="i">
+<li><span class="math inline">\(\displaystyle\left(\bigcap_{i\in I}A_i\right)\cup\left(\bigcap_{j\in J}B_j\right)=\bigcap_{(i,j)\in I\times J}(A_i\cup B_j)\)</span>.</li>
+</ol></li>
+</ul>
+<p><strong>Proof (i).</strong></p>
+<p><span class="math display">\[
+\begin{aligned}
+x\in\left(\bigcup_{i\in I}A_i\right)\cap\left(\bigcup_{j\in J}B_j\right)
+&amp;\iff x\in\bigcup_{i\in I}A_i\ \land\ x\in\bigcup_{j\in J}B_j
+&amp;&amp;\text{by 1.14 (intersection)}\\
+&amp;\iff (\exists i\in I\,[x\in A_i])\land(\exists j\in J\,[x\in B_j])
+&amp;&amp;\text{by 1.39 (generalized union)}\\
+&amp;\iff \exists(i,j)\in I\times J\,[x\in A_i\land x\in B_j]
+&amp;&amp;\text{by conjunction of existential statements}\\
+&amp;\iff \exists(i,j)\in I\times J\,[x\in A_i\cap B_j]
+&amp;&amp;\text{by 1.14 (intersection)}\\
+&amp;\iff x\in\bigcup_{(i,j)\in I\times J}(A_i\cap B_j)
+&amp;&amp;\text{by 1.39 (generalized union)}.
+\end{aligned}
+\]</span></p>
+<p>Therefore, the two classes are equal by Axiom A1.</p>
+<p><strong>Proof (ii).</strong></p>
+<p><span class="math display">\[
+\begin{aligned}
+x\in\left(\bigcap_{i\in I}A_i\right)\cup\left(\bigcap_{j\in J}B_j\right)
+&amp;\iff (\forall i\in I\,[x\in A_i])\lor(\forall j\in J\,[x\in B_j])
+&amp;&amp;\text{by 1.13 and 1.39 (union and intersection)}\\
+&amp;\iff \forall(i,j)\in I\times J\,[(x\in A_i)\lor(x\in B_j)]
+&amp;&amp;\text{by distributive logic for quantifiers}\\
+&amp;\iff \forall(i,j)\in I\times J\,[x\in A_i\cup B_j]
+&amp;&amp;\text{by 1.13 (union)}\\
+&amp;\iff x\in\bigcap_{(i,j)\in I\times J}(A_i\cup B_j)
+&amp;&amp;\text{by 1.39 (generalized intersection)}.
+\end{aligned}
+\]</span></p>
+<p>In the second step, if neither universal statement were true, there would be some <span class="math inline">\(i\)</span> for which <span class="math inline">\(x\notin A_i\)</span> and some <span class="math inline">\(j\)</span> for which <span class="math inline">\(x\notin B_j\)</span>, contradicting the right-hand statement. Therefore, the two classes are equal by Axiom A1.</p>
+</section>
+<section id="theorem-3" class="level2">
+<h2 class="anchored" data-anchor-id="theorem-3">1.43 Theorem</h2>
+<p>Let <span class="math inline">\(\{G_i\}_{i\in I}\)</span> be a family of graphs. Then</p>
+<ul>
+<li><ol type="i">
+<li><span class="math inline">\(\displaystyle\operatorname{dom}\left(\bigcup_{i\in I}G_i\right)=\bigcup_{i\in I}\operatorname{dom}G_i\)</span>.</li>
+</ol></li>
+<li><ol start="2" type="i">
+<li><span class="math inline">\(\displaystyle\operatorname{ran}\left(\bigcup_{i\in I}G_i\right)=\bigcup_{i\in I}\operatorname{ran}G_i\)</span>.</li>
+</ol></li>
+</ul>
+<p><strong>Proof (i).</strong></p>
+<p><span class="math display">\[
+\begin{aligned}
+x\in\operatorname{dom}\left(\bigcup_{i\in I}G_i\right)
+&amp;\iff \exists y\,\left[(x,y)\in\bigcup_{i\in I}G_i\right]
+&amp;&amp;\text{by 1.36 (domain)}\\
+&amp;\iff \exists y\,\exists i\in I\,[(x,y)\in G_i]
+&amp;&amp;\text{by 1.39 (generalized union)}\\
+&amp;\iff \exists i\in I\,[x\in\operatorname{dom}G_i]
+&amp;&amp;\text{by 1.36 (domain)}\\
+&amp;\iff x\in\bigcup_{i\in I}\operatorname{dom}G_i
+&amp;&amp;\text{by 1.39 (generalized union)}.
+\end{aligned}
+\]</span></p>
+<p>Therefore, <span class="math inline">\(\operatorname{dom}(\bigcup_{i\in I}G_i)=\bigcup_{i\in I}\operatorname{dom}G_i\)</span> by Axiom A1.</p>
+<p><strong>Proof (ii).</strong></p>
+<p><span class="math display">\[
+\begin{aligned}
+y\in\operatorname{ran}\left(\bigcup_{i\in I}G_i\right)
+&amp;\iff \exists x\,\left[(x,y)\in\bigcup_{i\in I}G_i\right]
+&amp;&amp;\text{by 1.36 (range)}\\
+&amp;\iff \exists x\,\exists i\in I\,[(x,y)\in G_i]
+&amp;&amp;\text{by 1.39 (generalized union)}\\
+&amp;\iff \exists i\in I\,[y\in\operatorname{ran}G_i]
+&amp;&amp;\text{by 1.36 (range)}\\
+&amp;\iff y\in\bigcup_{i\in I}\operatorname{ran}G_i
+&amp;&amp;\text{by 1.39 (generalized union)}.
+\end{aligned}
+\]</span></p>
+<p>Therefore, <span class="math inline">\(\operatorname{ran}(\bigcup_{i\in I}G_i)=\bigcup_{i\in I}\operatorname{ran}G_i\)</span> by Axiom A1.</p>
+<p>We can also define generalized union and intersection for a class <span class="math inline">\(\mathcal A\)</span> whose elements are themselves classes.</p>
+</section>
+<section id="definition-union-of-a-class-of-classes" class="level2">
+<h2 class="anchored" data-anchor-id="definition-union-of-a-class-of-classes">1.44 Definition — Union of a Class of Classes</h2>
+<p><span class="math display">\[
+\bigcup_{A\in\mathcal A}A
+=\{x:\exists A\in\mathcal A,\ x\in A\}.
+\]</span></p>
+<p>In other words, <span class="math inline">\(x\)</span> belongs to this union if there is at least one <span class="math inline">\(A\in\mathcal A\)</span> containing <span class="math inline">\(x\)</span>.</p>
+</section>
+<section id="definition-intersection-of-a-class-of-classes" class="level2">
+<h2 class="anchored" data-anchor-id="definition-intersection-of-a-class-of-classes">1.45 Definition — Intersection of a Class of Classes</h2>
+<p><span class="math display">\[
+\bigcap_{A\in\mathcal A}A
+=\{x:\forall A\in\mathcal A,\ x\in A\}.
+\]</span></p>
+<p>In other words, <span class="math inline">\(x\)</span> belongs to this intersection if it belongs to every <span class="math inline">\(A\in\mathcal A\)</span>.</p>
+</section>
+<section id="remark" class="level2">
+<h2 class="anchored" data-anchor-id="remark">1.47 Remark</h2>
+<p>It is common to abbreviate the notation as</p>
+<p><span class="math display">\[
+\bigcup\mathcal A\quad\text{for}\quad\bigcup_{A\in\mathcal A}A,
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\bigcap\mathcal A\quad\text{for}\quad\bigcap_{A\in\mathcal A}A.
+\]</span></p>
+</section>
+</section>
+<section id="sets" class="level1">
+<h1>3. Sets</h1>
+<p>Finally, we have sets.</p>
+<p>Classes can be divided into <em>sets</em> and <em>proper classes</em> according to the following definition.</p>
+<section id="definition-sets-and-proper-classes" class="level2">
+<h2 class="anchored" data-anchor-id="definition-sets-and-proper-classes">1.48 Definition — Sets and Proper Classes</h2>
+<p>If <span class="math inline">\(X\in Y\)</span> for some class <span class="math inline">\(Y\)</span>, then <span class="math inline">\(X\)</span> is a <strong>set</strong>. If <span class="math inline">\(X\notin Y\)</span> for every class <span class="math inline">\(Y\)</span>, then <span class="math inline">\(X\)</span> is a <strong>proper class</strong>.</p>
+<p>Thus, a proper class cannot be an element of any class.</p>
+</section>
+<section id="definition-power-set" class="level2">
+<h2 class="anchored" data-anchor-id="definition-power-set">1.49 Definition — Power Set</h2>
+<p>Let <span class="math inline">\(A\)</span> be a set. The <em>power set</em> of <span class="math inline">\(A\)</span> is the class of all subsets of <span class="math inline">\(A\)</span>:</p>
+<p><span class="math display">\[
+\mathcal P(A)=\{B:B\subseteq A\}.
+\]</span></p>
+<p>By Axiom A3 (every subclass of a set is a set), all the subclasses <span class="math inline">\(B\subseteq A\)</span> are sets. The power set collects all of these subsets.</p>
+<p>The following axioms state which classes are guaranteed to be sets.</p>
+<p><strong>A3 — Subclass Axiom.</strong> Every subclass of a set is a set.</p>
+<p><strong>A4 — Empty Set Axiom.</strong> <span class="math inline">\(\varnothing\)</span> is a set.</p>
+<p><strong>A5 — Pair Axiom.</strong> If <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> are sets, then <span class="math inline">\(\{a,b\}\)</span> is a set.</p>
+<p><strong>A6 — Union Axiom.</strong> If <span class="math inline">\(\mathcal A\)</span> is a set of sets, then <span class="math inline">\(\bigcup\mathcal A\)</span> is a set.</p>
+<p><strong>A7 — Power Set Axiom.</strong> If <span class="math inline">\(A\)</span> is a set, then <span class="math inline">\(\mathcal P(A)\)</span> is a set.</p>
+<p>For example, if <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are sets, Axiom A5 makes <span class="math inline">\(\{A,B\}\)</span> a set, and Axiom A6 makes its union <span class="math inline">\(A\cup B\)</span> a set.</p>
+<p>Another axiom is the Axiom of Foundation.</p>
+<p><strong>A8 — Axiom of Foundation.</strong> If <span class="math inline">\(A\)</span> is a <strong>nonempty</strong> set, there is an element <span class="math inline">\(a\in A\)</span> such that</p>
+<p><span class="math display">\[
+a\cap A=\varnothing.
+\]</span></p>
+<p>This axiom also rules out infinite descending membership chains of sets. The word <em>nonempty</em> is necessary: the statement would not be true for <span class="math inline">\(A=\varnothing\)</span>.</p>
+</section>
+<section id="theorem-4" class="level2">
+<h2 class="anchored" data-anchor-id="theorem-4">1.51 Theorem</h2>
+<p>If <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are sets, then <span class="math inline">\(A\times B\)</span> is a set.</p>
+<p><strong>Proof.</strong> Let <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> be sets. First, <span class="math inline">\(A\cup B\)</span> is a set by A5 (pair axiom) and A6 (union axiom). Therefore, by A7 (power set axiom), both <span class="math inline">\(\mathcal P(A\cup B)\)</span> and <span class="math inline">\(\mathcal P(\mathcal P(A\cup B))\)</span> are sets.</p>
+<p>Now take any <span class="math inline">\((x,y)\in A\times B\)</span>. By 1.31 (Cartesian product definition), <span class="math inline">\(x\in A\)</span> and <span class="math inline">\(y\in B\)</span>, and hence <span class="math inline">\(x,y\in A\cup B\)</span> by 1.13 (union definition). By 1.29 (ordered-pair definition),</p>
+<p><span class="math display">\[
+(x,y)=\{\{x\},\{x,y\}\}.
+\]</span></p>
+<p>Since <span class="math inline">\(x,y\in A\cup B\)</span>, both <span class="math inline">\(\{x\}\subseteq A\cup B\)</span> and <span class="math inline">\(\{x,y\}\subseteq A\cup B\)</span>. Thus, by 1.49 (power set definition),</p>
+<p><span class="math display">\[
+\{x\},\{x,y\}\in\mathcal P(A\cup B).
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\begin{aligned}
+(x,y)=\{\{x\},\{x,y\}\}
+&amp;\subseteq\mathcal P(A\cup B)
+&amp;&amp;\text{by 1.29 and 1.49}\\
+&amp;\Rightarrow (x,y)\in\mathcal P(\mathcal P(A\cup B))
+&amp;&amp;\text{by 1.49 (power set)}.
+\end{aligned}
+\]</span></p>
+<p>Since this holds for every <span class="math inline">\((x,y)\in A\times B\)</span>,</p>
+<p><span class="math display">\[
+A\times B\subseteq\mathcal P(\mathcal P(A\cup B)).
+\]</span></p>
+<p>The class on the right is a set by A7. Hence <span class="math inline">\(A\times B\)</span> is a set by A3 (every subclass of a set is a set).</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "복사완료!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "복사완료!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/EKUMartin\.github\.io\/yang-study-diary\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
